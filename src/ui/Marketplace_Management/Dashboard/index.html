@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard | REVIVE Marketplace Manager Portal</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- HEADER -->
+  <header class="app-header" id="appHeader">
+    <button class="menu-toggle" id="menuToggle" type="button" aria-label="Toggle navigation" aria-controls="sidebar" aria-expanded="false">&#9776;</button>
+    <div class="brand" id="brand">
+      <span class="logo" aria-hidden="true">R</span>
+      <span class="brand-name"><strong>REVIVE</strong></span>
+    </div>
+    <div class="portal-badge" id="portalBadge">Marketplace Manager Portal</div>
+  </header>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar" aria-label="Sidebar">
+    <div class="user-block" id="userBlock">
+      <span class="avatar" aria-hidden="true">MM</span>
+      <div><span class="user-role">Marketplace Manager</span><span class="user-name">Full Name</span></div>
+    </div>
+    <nav class="nav" id="mainNav" aria-label="Main navigation">
+      <a href="./index.html" class="nav-link active" data-nav="Dashboard" aria-current="page">Dashboard</a>
+      <a href="../Product_Listings/index.html" class="nav-link" data-nav="Listings">Product Listings</a>
+      <a href="#" class="nav-link" data-nav="Buyers">Buyers</a>
+      <a href="#" class="nav-link" data-nav="RFQs &amp; Quotations">RFQs &amp; Quotations</a>
+     
+    </nav>
+    <nav class="nav nav-bottom" id="bottomNav" aria-label="Support navigation">
+      <a href="#" class="nav-link" data-nav="Help &amp; Support">Help &amp; Support</a>
+      <a href="#" class="nav-link" data-nav="Settings">Settings</a>
+      <a href="#" class="nav-link" id="logoutLink">Log out</a>
+    </nav>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main" id="main-content">
+    <h1 class="welcome" id="welcomeHeading">Welcome back, Marketplace Manager!</h1>
+    <h2 class="page-title" id="pageTitle">Dashboard</h2>
+
+    <section class="kpi-grid" id="kpiSection" aria-label="Key metrics">
+      <article class="kpi-card kpi-gold" id="cardListings"><h3>Active Listings</h3><p class="kpi-value" id="valListings">245</p></article>
+      <article class="kpi-card kpi-pumpkin" id="cardRfqs"><h3>Pending RFQs</h3><p class="kpi-value" id="valRfqs">18</p></article>
+      <article class="kpi-card kpi-spice" id="cardOrders"><h3>Pending Orders</h3><p class="kpi-value" id="valOrders">7</p></article>
+      <article class="kpi-card kpi-alizarin" id="cardRevenue"><h3>Revenue This Month</h3><p class="kpi-value" id="valRevenue">&#8377;4.2L</p></article>
+    </section>
+
+    <section class="panel" id="quickActions" aria-labelledby="qaTitle">
+      <h3 class="panel-title" id="qaTitle">Quick Actions</h3>
+      <div class="qa-grid">
+        <a href="../Create_Listing/index.html"><button type="button" class="btn btn-primary" id="btnCreateListing" >Create Listing</button></a>
+        <button type="button" class="btn btn-primary" id="btnVerifyBuyer" data-modal="verifyBuyerModal">Verify Buyer</button>
+        <button type="button" class="btn btn-primary" id="btnViewOrders" data-toast="Opening 7 pending orders…">View Orders</button>
+        <button type="button" class="btn btn-primary" id="btnQuotation" data-modal="quotationModal">Quotation Decision</button>
+      </div>
+    </section>
+
+    <section class="panel" id="lowStock" aria-labelledby="lsTitle">
+      <h3 class="panel-title alert-title" id="lsTitle">Low Stock Alerts</h3>
+      <div class="table-wrap">
+        <table class="data-table" id="lowStockTable">
+          <thead><tr><th scope="col">Part Name</th><th scope="col">Part Number</th><th scope="col">Stock Remaining</th><th scope="col">Action</th></tr></thead>
+          <tbody id="lowStockBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="app-footer" id="appFooter">
+    <div class="brand"><span class="logo" aria-hidden="true">R</span><span class="brand-name"><strong>REVIVE</strong></span></div>
+    <p>&copy; 2026 REVIVE | All rights reserved | <a href="#">Help</a> | <a href="#">Privacy Policy</a> | <a href="#">Terms of Use</a></p>
+  </footer>
+
+  <!-- MODAL: CREATE LISTING -->
+  <div class="modal" id="createListingModal" role="dialog" aria-modal="true" aria-labelledby="clTitle" hidden>
+    <form class="modal-box" id="createListingForm" data-validate novalidate>
+      <h3 id="clTitle">Create Listing</h3>
+      <div class="field"><label for="listingName">Part Name *</label>
+        <input id="listingName" name="listingName" type="text" placeholder="e.g. Fan Motor" data-type="alpha" minlength="3" maxlength="40" required><span class="error" aria-live="polite"></span></div>
+      <div class="field"><label for="listingPart">Part Number *</label>
+        <input id="listingPart" name="listingPart" type="text" placeholder="e.g. FM-001" data-type="partno" required><span class="error" aria-live="polite"></span></div>
+      <div class="field"><label for="listingCategory">Category *</label>
+        <select id="listingCategory" name="listingCategory" required><option value="">Select category</option><option>Motors</option><option>Circuit Boards</option><option>Compressors</option><option>Other</option></select><span class="error" aria-live="polite"></span></div>
+      <div class="field" role="radiogroup" aria-labelledby="condLabel"><span class="label" id="condLabel">Condition *</span>
+        <div class="inline"><label><input type="radio" name="condition" value="New" required> New</label><label><input type="radio" name="condition" value="Refurbished"> Refurbished</label><label><input type="radio" name="condition" value="Used"> Used</label></div><span class="error" aria-live="polite"></span></div>
+      <div class="row">
+        <div class="field"><label for="listingQty">Quantity *</label><input id="listingQty" name="listingQty" type="text" inputmode="numeric" placeholder="1 - 9999" data-type="numeric" data-min="1" data-max="9999" required><span class="error" aria-live="polite"></span></div>
+        <div class="field"><label for="listingPrice">Unit Price (&#8377;) *</label><input id="listingPrice" name="listingPrice" type="text" inputmode="decimal" placeholder="e.g. 750" data-type="decimal" data-min="1" data-max="1000000" required><span class="error" aria-live="polite"></span></div>
+      </div>
+      <div class="field"><label for="listingDate">Available From *</label><input id="listingDate" name="listingDate" type="date" data-type="futuredate" required><span class="error" aria-live="polite"></span></div>
+      <div class="field"><label for="listingImage">Part Image (JPG/PNG, max 2 MB) *</label><input id="listingImage" name="listingImage" type="file" accept=".jpg,.jpeg,.png" data-type="file" required><span class="error" aria-live="polite"></span></div>
+      <div class="field"><label class="check"><input type="checkbox" id="listingTerms" name="listingTerms" required> I confirm the listing details are accurate *</label><span class="error" aria-live="polite"></span></div>
+      <div class="modal-actions"><button type="button" class="btn btn-ghost" data-close>Cancel</button><button type="submit" class="btn btn-primary">Publish Listing</button></div>
+    </form>
+  </div>
+
+  <!-- MODAL: VERIFY BUYER -->
+  <div class="modal" id="verifyBuyerModal" role="dialog" aria-modal="true" aria-labelledby="vbTitle" hidden>
+    <form class="modal-box" id="verifyBuyerForm" data-validate novalidate>
+      <h3 id="vbTitle">Verify Buyer</h3>
+      <div class="field"><label for="buyerName">Buyer Name *</label><input id="buyerName" name="buyerName" type="text" placeholder="Full name" data-type="alpha" minlength="3" maxlength="50" required><span class="error" aria-live="polite"></span></div>
+      <div class="field"><label for="buyerEmail">Email *</label><input id="buyerEmail" name="buyerEmail" type="email" placeholder="buyer@company.com" data-type="email" required><span class="error" aria-live="polite"></span></div>
+      <div class="field"><label for="buyerPhone">Phone *</label><input id="buyerPhone" name="buyerPhone" type="tel" placeholder="10-digit mobile" data-type="phone" required><span class="error" aria-live="polite"></span></div>
+      <div class="field"><label for="buyerGst">GSTIN *</label><input id="buyerGst" name="buyerGst" type="text" placeholder="15-character GSTIN" data-type="gst" maxlength="15" required><span class="error" aria-live="polite"></span></div>
+      <div class="field"><label for="buyerDecision">Decision *</label><select id="buyerDecision" name="buyerDecision" required><option value="">Select</option><option>Verify</option><option>Reject</option></select><span class="error" aria-live="polite"></span></div>
+      <div class="modal-actions"><button type="button" class="btn btn-ghost" data-close>Cancel</button><button type="submit" class="btn btn-primary">Submit</button></div>
+    </form>
+  </div>
+
+  <!-- MODAL: QUOTATION DECISION -->
+  <div class="modal" id="quotationModal" role="dialog" aria-modal="true" aria-labelledby="qTitle" hidden>
+    <form class="modal-box" id="quotationForm" data-validate novalidate>
+      <h3 id="qTitle">Quotation Decision</h3>
+      <div class="field"><label for="rfqSelect">RFQ *</label><select id="rfqSelect" name="rfqSelect" required><option value="">Select RFQ</option><option>RFQ-1041 - Fan Motor x 50</option><option>RFQ-1042 - PCB Board x 20</option><option>RFQ-1043 - Compressor x 5</option></select><span class="error" aria-live="polite"></span></div>
+      <div class="field" role="radiogroup" aria-labelledby="decLabel"><span class="label" id="decLabel">Decision *</span>
+        <div class="inline"><label><input type="radio" name="qDecision" value="Approve" required> Approve</label><label><input type="radio" name="qDecision" value="Reject"> Reject</label></div><span class="error" aria-live="polite"></span></div>
+      <div class="field"><label for="qRemarks">Remarks *</label><textarea id="qRemarks" name="qRemarks" rows="3" placeholder="Reason for decision" minlength="10" maxlength="200" required></textarea><span class="error" aria-live="polite"></span></div>
+      <div class="modal-actions"><button type="button" class="btn btn-ghost" data-close>Cancel</button><button type="submit" class="btn btn-primary">Confirm</button></div>
+    </form>
+  </div>
+
+  <!-- MODAL: REFILL -->
+  <div class="modal" id="refillModal" role="dialog" aria-modal="true" aria-labelledby="rfTitle" hidden>
+    <form class="modal-box" id="refillForm" data-validate novalidate>
+      <h3 id="rfTitle">Refill Stock</h3>
+      <p class="muted" id="refillPartLabel"></p>
+      <input type="hidden" id="refillPart" name="refillPart">
+      <div class="field"><label for="refillQty">Refill Quantity *</label><input id="refillQty" name="refillQty" type="text" inputmode="numeric" placeholder="1 - 500" data-type="numeric" data-min="1" data-max="500" required><span class="error" aria-live="polite"></span></div>
+      <div class="field"><label for="refillDate">Expected Delivery *</label><input id="refillDate" name="refillDate" type="date" data-type="futuredate" required><span class="error" aria-live="polite"></span></div>
+      <div class="modal-actions"><button type="button" class="btn btn-ghost" data-close>Cancel</button><button type="submit" class="btn btn-primary">Request Refill</button></div>
+    </form>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
+
