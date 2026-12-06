@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">a
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Create New Listing | REVIVE Marketplace Manager Portal</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app" id="app">
+
+  <!-- Header -->
+  <header class="app-header" id="appHeader">
+    <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false">&#9776;</button>
+    <div class="brand" id="brand">
+      <span class="brand-logo" aria-hidden="true">R</span>
+      <span class="brand-name">REVIVE <span class="brand-sub">| Marketplace</span></span>
+    </div>
+    <button class="portal-btn" id="portalBtn" type="button">Marketplace Manager Portal</button>
+  </header>
+
+  <!-- Sidebar -->
+  <nav class="sidebar" id="sidebar" aria-label="Main navigation">
+    <div class="user-badge" id="userBadge">
+      <span class="avatar" aria-hidden="true">&#128100;</span>
+      <span class="user-text"><span class="user-role">Marketplace Manager</span><strong class="user-name">Full Name</strong></span>
+    </div> 
+    <ul class="nav-list" id="navMain">
+      <li><a class="nav-link" href="../Dashboard/index.html">Dashboard</a></li>
+      <li><a class="nav-link active" href="../Product_Listings/index.html" aria-current="page">Product Listings</a></li>
+      <li><a class="nav-link" href="#buyers">Buyers</a></li>
+      <li><a class="nav-link" href="#rfqs">RFQs &amp; Quotations</a></li>
+      
+    </ul>
+    <ul class="nav-list nav-bottom" id="navBottom">
+      <li><a class="nav-link" href="#help">Help &amp; Support</a></li>
+      <li><a class="nav-link" href="#settings">Settings</a></li>
+      <li><a class="nav-link" href="#logout" id="logoutLink">Log out</a></li>
+    </ul>
+  </nav>
+  <div class="scrim" id="scrim" hidden></div>
+
+  <!-- Main -->
+  <main class="main" id="main">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="#listings">Product Listings</a> <span aria-hidden="true">&gt;</span> <span aria-current="page">Create New Listing</span>
+    </nav>
+    <h1 class="page-title" id="pageTitle">Create New Listing</h1>
+
+    <div class="alert" id="formAlert" role="status" aria-live="polite" hidden></div>
+
+    <form id="listingForm" class="listing-form" novalidate autocomplete="off">
+      <div class="card-grid">
+
+        <!-- 1. Part Information -->
+        <section class="card" id="cardPartInfo" aria-labelledby="partInfoTitle">
+          <header class="card-head">
+            <button type="button" class="collapse-btn" aria-expanded="true" aria-controls="partInfoBody" aria-label="Collapse Part Information">&minus;</button>
+            <h2 id="partInfoTitle">1. Part Information</h2>
+          </header>
+          <div class="card-body" id="partInfoBody">
+            <div class="field">
+              <label for="partName">Part Name <span class="req" aria-hidden="true">*</span></label>
+              <input type="text" id="partName" name="partName" placeholder="Enter part name" maxlength="60" required aria-describedby="partName-err">
+              <p class="error" id="partName-err" role="alert"></p>
+            </div>
+            <div class="field">
+              <label for="partNumber">Part Number <span class="req" aria-hidden="true">*</span></label>
+              <input type="text" id="partNumber" name="partNumber" placeholder="Enter part number" maxlength="20" required aria-describedby="partNumber-err">
+              <p class="error" id="partNumber-err" role="alert"></p>
+            </div>
+            <div class="field">
+              <label for="category">Category <span class="req" aria-hidden="true">*</span></label>
+              <select id="category" name="category" required aria-describedby="category-err">
+                <option value="">Select Category</option>
+                <option>Compressor</option>
+                <option>Motor</option>
+                <option>PCB / Control Board</option>
+                <option>Display Panel</option>
+                <option>Heating Element</option>
+                <option>Fan Assembly</option>
+                <option>Other</option>
+              </select>
+              <p class="error" id="category-err" role="alert"></p>
+            </div>
+            <div class="field">
+              <label for="sourceProduct">Source Product <span class="req" aria-hidden="true">*</span></label>
+              <input type="search" id="sourceProduct" name="sourceProduct" list="productModels" placeholder="Search Product Model" maxlength="60" required aria-describedby="sourceProduct-err">
+              <datalist id="productModels">
+                <option value="Samsung WA70 Washing Machine">
+                <option value="LG GL-T292 Refrigerator">
+                <option value="Whirlpool 1.5T Split AC">
+                <option value="Voltas 183V Inverter AC">
+                <option value="Bosch WAJ2846 Washer">
+              </datalist>
+              <p class="error" id="sourceProduct-err" role="alert"></p>
+            </div>
+            <div class="field">
+              <label for="recoveryBatch">Recovery Batch</label>
+              <input type="text" id="recoveryBatch" name="recoveryBatch" placeholder="Enter batch number" maxlength="15" aria-describedby="recoveryBatch-err">
+              <p class="error" id="recoveryBatch-err" role="alert"></p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. Parts Specifications -->
+        <section class="card" id="cardSpecs" aria-labelledby="specsTitle">
+          <header class="card-head">
+            <button type="button" class="collapse-btn" aria-expanded="true" aria-controls="specsBody" aria-label="Collapse Parts Specifications">&minus;</button>
+            <h2 id="specsTitle">2. Parts Specifications</h2>
+          </header>
+          <div class="card-body" id="specsBody">
+            <div class="field">
+              <label for="warranty">Warranty Period</label>
+              <select id="warranty" name="warranty" aria-describedby="warranty-err">
+                <option value="">Select validity</option>
+                <option>No warranty</option>
+                <option>3 months</option>
+                <option>6 months</option>
+                <option>12 months</option>
+                <option>24 months</option>
+              </select>
+              <p class="error" id="warranty-err" role="alert"></p>
+            </div>
+            <div class="field">
+              <label for="validity">Listing Validity</label>
+              <select id="validity" name="validity" aria-describedby="validity-err">
+                <option value="">Select validity</option>
+                <option>7 days</option>
+                <option>15 days</option>
+                <option>30 days</option>
+                <option>60 days</option>
+                <option>90 days</option>
+              </select>
+              <p class="error" id="validity-err" role="alert"></p>
+            </div>
+            <div class="field">
+              <label for="remarks">Remarks</label>
+              <textarea id="remarks" name="remarks" rows="3" maxlength="250" placeholder="Enter remarks (optional)" aria-describedby="remarks-err remarks-count"></textarea>
+              <p class="hint" id="remarks-count">0 / 250</p>
+              <p class="error" id="remarks-err" role="alert"></p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. Inventory & Pricing -->
+        <section class="card" id="cardPricing" aria-labelledby="pricingTitle">
+          <header class="card-head">
+            <button type="button" class="collapse-btn" aria-expanded="true" aria-controls="pricingBody" aria-label="Collapse Inventory and Pricing">&minus;</button>
+            <h2 id="pricingTitle">3. Inventory &amp; Pricing</h2>
+          </header>
+          <div class="card-body" id="pricingBody">
+            <div class="field">
+              <label for="quantity">Available Quantity <span class="req" aria-hidden="true">*</span></label>
+              <input type="text" inputmode="numeric" id="quantity" name="quantity" placeholder="Enter Quantity" maxlength="6" required aria-describedby="quantity-err">
+              <p class="error" id="quantity-err" role="alert"></p>
+            </div>
+            <div class="field">
+              <label for="price">Selling Price (&#8377;) <span class="req" aria-hidden="true">*</span></label>
+              <input type="text" inputmode="decimal" id="price" name="price" placeholder="Enter price &#8377;" maxlength="11" required aria-describedby="price-err">
+              <p class="error" id="price-err" role="alert"></p>
+            </div>
+            <div class="field">
+              <label for="moq">Minimum Order Quantity</label>
+              <input type="text" inputmode="numeric" id="moq" name="moq" placeholder="Enter MOQ" maxlength="6" aria-describedby="moq-err">
+              <p class="error" id="moq-err" role="alert"></p>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <div class="actions" id="formActions">
+        <button type="submit" class="btn btn-primary" id="publishBtn">Publish Listing</button>
+        <button type="button" class="btn btn-secondary" id="unpublishBtn">Unpublish Listing</button>
+      </div>
+    </form>
+  </main>
+
+  <!-- Footer -->
+  <footer class="app-footer" id="appFooter">
+    <div class="footer-brand">
+      <span class="brand-logo small" aria-hidden="true">R</span>
+      <span>REVIVE</span>
+      
+    </div>
+    <p class="footer-links">@ 2026 REVIVE| All rights reserved | <a href="#help">Help</a> | <a href="#privacy">Privacy Policy</a> | <a href="#terms">Terms of Use</a></p>
+  </footer>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
+
